@@ -1,135 +1,45 @@
-<!DOCTYPE html><html lang="en">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Access Gate</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- Google Font -->  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">  <style>
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      font-family:'Poppins',sans-serif;
-    }
+<meta charset="UTF-8">
+<title>Access Gate</title>
 
-    body{
-      height:100vh;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
-    }
+<!-- Mobile View -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    .card{
-      background:rgba(255,255,255,0.08);
-      backdrop-filter:blur(15px);
-      padding:40px;
-      border-radius:25px;
-      text-align:center;
-      width:320px;
-      box-shadow:0 10px 40px rgba(0,0,0,0.4);
-      border:1px solid rgba(255,255,255,0.15);
-    }
+<!-- CSS Link -->
+<link rel="stylesheet" href="style.css">
 
-    .card h2{
-      color:#fff;
-      margin-bottom:10px;
-      font-weight:600;
-    }
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
 
-    .card p{
-      color:#dcdcdc;
-      font-size:14px;
-      margin-bottom:30px;
-    }
+<body>
 
-    .btn{
-      display:block;
-      width:100%;
-      padding:14px;
-      margin:10px 0;
-      border:none;
-      border-radius:12px;
-      font-size:15px;
-      font-weight:500;
-      cursor:pointer;
-      transition:0.3s ease;
-      text-decoration:none;
-      color:#fff;
-    }
+<div class="card">
 
-    .join{
-      background:linear-gradient(45deg,#ff512f,#dd2476);
-      box-shadow:0 5px 15px rgba(221,36,118,0.4);
-    }
+  <h2>🔐 Access Locked</h2>
+  <p>Join our Telegram channel first to unlock access.</p>
 
-    .join:hover{
-      transform:translateY(-2px);
-      box-shadow:0 8px 20px rgba(221,36,118,0.6);
-    }
+  <!-- JOIN BUTTON -->
+  <button class="btn join" onclick="joinChannel()">
+    🚀 Join Telegram
+  </button>
 
-    .access{
-      background:linear-gradient(45deg,#11998e,#38ef7d);
-      box-shadow:0 5px 15px rgba(56,239,125,0.4);
-      opacity:0.5;
-      pointer-events:none;
-    }
+  <!-- ACCESS BUTTON -->
+  <button id="accessBtn" class="btn access" onclick="openAccess()">
+    🔓 Get Access
+  </button>
 
-    .access.enabled{
-      opacity:1;
-      pointer-events:auto;
-    }
+  <div id="status" class="status">
+    Waiting for join...
+  </div>
 
-    .access:hover{
-      transform:translateY(-2px);
-      box-shadow:0 8px 20px rgba(56,239,125,0.6);
-    }
+</div>
 
-    .status{
-      color:#fff;
-      font-size:13px;
-      margin-top:15px;
-      opacity:0.8;
-    }
-  </style></head>
-<body>  <div class="card">
-    <h2>🔐 Access Locked</h2>
-    <p>Join our Telegram channel first to unlock access.</p><!-- JOIN BUTTON -->
-<button class="btn join" onclick="joinChannel()">
-  🚀 Join Telegram
-</button>
+<!-- JS Link -->
+<script src="script.js"></script>
 
-<!-- ACCESS BUTTON -->
-<button id="accessBtn" class="btn access" onclick="openAccess()">
-  🔓 Get Access
-</button>
-
-<div id="status" class="status">Waiting for join...</div>
-
-  </div>  <script>
-
-    // Encoded Links (hidden from normal view)
-    const joinLink = atob("aHR0cHM6Ly90ZWxlZ3JhbS5tZS9BQUFfTU9EWjE=");
-    const accessLink = atob("aHR0cHM6Ly90ZW1wcm9yYXkuc3R1ZHlzdGFyay5pbi9pbmRleC5waHA=");
-
-    let joined = false;
-
-    function joinChannel(){
-      window.open(joinLink, '_blank');
-
-      // Simulate join verification delay
-      document.getElementById("status").innerText = "Checking join status...";
-
-      setTimeout(()=>{
-        joined = true;
-        document.getElementById("accessBtn").classList.add("enabled");
-        document.getElementById("status").innerText = "Access unlocked ✅";
-      },3000);
-    }
-
-    function openAccess(){
-      if(joined){
-        window.location.href = accessLink;
-      }
-    }
-
-  </script></body>
+</body>
 </html>
